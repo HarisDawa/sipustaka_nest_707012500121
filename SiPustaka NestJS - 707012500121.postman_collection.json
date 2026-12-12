@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "SiPustaka NestJS – 707012500121",
+    "description": "Collection pengujian REST API SiPustaka NestJS (Tugas Praktikum 1 Modul 13).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "token_budi", "value": "" },
+    { "key": "token_andi", "value": "" },
+    { "key": "book_id", "value": "" },
+    { "key": "loan_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        { "name": "Register Budi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/register" } },
+        { "name": "Register Andi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/register" } },
+        { "name": "Login Budi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/login" } },
+        { "name": "Login Andi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/login" } },
+        { "name": "Profil Budi", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "GET", "url": "{{base_url}}/auth/me" } },
+        { "name": "Logout Budi", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "url": "{{base_url}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "2. Books & Cover",
+      "item": [
+        { "name": "Create Book + Cover", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "judul", "value": "Clean Code", "type": "text" }, { "key": "penulis", "value": "Robert C. Martin", "type": "text" }, { "key": "penerbit", "value": "Prentice Hall", "type": "text" }, { "key": "tahun_terbit", "value": "2008", "type": "text" }, { "key": "stok", "value": "5", "type": "text" }, { "key": "cover", "type": "file", "src": [] }] }, "url": "{{base_url}}/books" } },
+        { "name": "Get All Books", "request": { "method": "GET", "url": "{{base_url}}/books" } },
+        { "name": "Get Book Detail", "request": { "method": "GET", "url": "{{base_url}}/books/{{book_id}}" } },
+        { "name": "Open Cover", "request": { "method": "GET", "url": "{{base_url}}/books/{{book_id}}/cover" } },
+        { "name": "Update Book", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "judul", "value": "Clean Code (Edisi Revisi)", "type": "text" }, { "key": "stok", "value": "8", "type": "text" }, { "key": "_method", "value": "PATCH", "type": "text" }] }, "url": "{{base_url}}/books/{{book_id}}" } },
+        { "name": "Delete Book", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "DELETE", "url": "{{base_url}}/books/{{book_id}}" } }
+      ]
+    },
+    {
+      "name": "3. Loans",
+      "item": [
+        { "name": "Create Loan (Budi)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"book_id\": 1,\n  \"tanggal_pinjam\": \"2026-12-12\"\n}" }, "url": "{{base_url}}/loans" } },
+        { "name": "Get My Loans", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "GET", "url": "{{base_url}}/loans" } },
+        { "name": "Return Loan (Andi - 403)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_andi}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Dikembalikan\"\n}" }, "url": "{{base_url}}/loans/{{loan_id}}" } },
+        { "name": "Return Loan (Budi)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Dikembalikan\"\n}" }, "url": "{{base_url}}/loans/{{loan_id}}" } },
+        { "name": "Delete Loan (Budi)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "DELETE", "url": "{{base_url}}/loans/{{loan_id}}" } }
+      ]
+    },
+    {
+      "name": "4. Error Scenarios",
+      "item": [
+        { "name": "Create Book Tanpa Token (401)", "request": { "method": "POST", "url": "{{base_url}}/books" } },
+        { "name": "Get Book 9999 (404)", "request": { "method": "GET", "url": "{{base_url}}/books/9999" } },
+        { "name": "Create Book Stok Huruf (422)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "judul", "value": "", "type": "text" }, { "key": "stok", "value": "abc", "type": "text" }] }, "url": "{{base_url}}/books" } },
+        { "name": "Upload Cover Format Salah (422)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "url": "{{base_url}}/books" } },
+        { "name": "Upload Cover > 2 MB (422)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "url": "{{base_url}}/books" } }
+      ]
+    }
+  ]
+}
